@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0e1320" />
+    <title>Turbo Racer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎️</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- Persistent mute toggle -->
+    <button id="btn-mute" class="mute-btn" title="Mute (M)">🔊</button>
+
+    <!-- ================= MENU ================= -->
+    <div id="screen-menu" class="screen center hidden">
+      <div class="panel-card menu-card">
+        <h1 class="logo">TURBO<span>RACER</span></h1>
+        <p class="subtitle">3 Tracks · 4 Cars · Arcade Racing</p>
+        <div class="menu-buttons">
+          <button id="btn-play" class="btn primary big">▶ PLAY</button>
+          <button id="btn-howto" class="btn">How to play</button>
+        </div>
+        <div id="howto-box" class="howto hidden">
+          <div class="howto-grid">
+            <div><kbd>↑</kbd>/<kbd>W</kbd> Accelerate</div>
+            <div><kbd>↓</kbd>/<kbd>S</kbd> Brake / Reverse</div>
+            <div><kbd>←</kbd><kbd>→</kbd>/<kbd>A</kbd><kbd>D</kbd> Steer</div>
+            <div><kbd>Shift</kbd> Nitro boost</div>
+            <div><kbd>Space</kbd> Handbrake / drift</div>
+            <div><kbd>P</kbd> Pause · <kbd>M</kbd> Mute</div>
+          </div>
+          <p class="howto-note">Pick a track, car and driver, choose a difficulty, and race 3 laps against 3 rivals. You start at the back — chase them down!</p>
+        </div>
+        <p class="credit">Music & SFX generated with ElevenLabs</p>
+      </div>
+    </div>
+
+    <!-- ================= SETUP ================= -->
+    <div id="screen-setup" class="screen hidden">
+      <div class="setup-inner">
+        <h2 class="section-title">CHOOSE A TRACK</h2>
+        <div id="track-grid" class="track-grid"></div>
+
+        <h2 class="section-title">CHOOSE YOUR CAR</h2>
+        <div id="car-grid" class="car-grid"></div>
+
+        <h2 class="section-title">CHOOSE YOUR DRIVER</h2>
+        <div id="driver-grid" class="driver-grid"></div>
+
+        <h2 class="section-title">DIFFICULTY</h2>
+        <div id="diff-row" class="diff-row"></div>
+
+        <div class="setup-actions">
+          <button id="btn-setup-back" class="btn">← Back</button>
+          <button id="btn-start" class="btn primary big">START RACE 🏁</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAUSE ================= -->
+    <div id="screen-pause" class="screen center hidden">
+      <div class="panel-card">
+        <h2 class="section-title">PAUSED</h2>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="btn primary big">Resume</button>
+          <button id="btn-restart" class="btn">Restart race</button>
+          <button id="btn-quit" class="btn">Quit to menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= RESULTS ================= -->
+    <div id="screen-results" class="screen center hidden">
+      <div class="panel-card results-card">
+        <h2 id="results-title" class="results-title">RESULTS</h2>
+        <p id="results-sub" class="results-sub"></p>
+        <div id="results-body"></div>
+        <div class="menu-buttons row">
+          <button id="btn-again" class="btn primary">Race again</button>
+          <button id="btn-menu" class="btn">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TOUCH CONTROLS ================= -->
+    <div id="touch-controls" class="hidden">
+      <div class="touch-left">
+        <button id="t-left" class="t-btn">◀</button>
+        <button id="t-right" class="t-btn">▶</button>
+      </div>
+      <div class="touch-right">
+        <button id="t-hand" class="t-btn small">✋</button>
+        <button id="t-boost" class="t-btn small boost">N</button>
+        <button id="t-down" class="t-btn">▼</button>
+        <button id="t-up" class="t-btn accel">▲</button>
+      </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

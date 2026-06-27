@@ -1,0 +1,13 @@
+{
+  "name": "turbo-racer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turbo Racer — a top-down arcade racing game (vanilla JS + Canvas).",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": ["game", "racing", "canvas", "arcade"],
+  "license": "MIT"
+}
