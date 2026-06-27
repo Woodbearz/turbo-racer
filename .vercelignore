@@ -1,0 +1,7 @@
+# These exist only for LOCAL development (`npm run dev`).
+# Excluding them from the Vercel upload stops Vercel from detecting a Node app
+# and running server.js as a serverless function — this is a static site, so
+# Vercel should just serve the files (index.html, styles.css, src/, audio/).
+server.js
+package.json
+.claude
